@@ -1,0 +1,35 @@
+package com.transplog.transplog.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "vehiculos")
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor
+public class Vehiculo {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column(nullable = false, unique = true, length = 10)
+    private String placa;
+
+    @Column(length = 50)
+    private String tipo;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal capacidad;
+
+    @Column(length = 20)
+    private String estado;
+
+    @Column(name = "vencimiento_soat")
+    private LocalDate vencimientoSoat;
+
+    @Column(name = "vencimiento_tecno")
+    private LocalDate vencimientoTecno;
+}
