@@ -1,5 +1,8 @@
 package com.transplog.transplog.repository;
 
-public interface VehiculoRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.transplog.transplog.model.Vehiculo;
+
+public interface VehiculoRepository extends JpaRepository<Vehiculo,Long> {
     
 }

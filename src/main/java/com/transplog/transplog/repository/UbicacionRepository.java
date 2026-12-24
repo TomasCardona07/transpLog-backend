@@ -1,5 +1,8 @@
 package com.transplog.transplog.repository;
 
-public interface UbicacionRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.transplog.transplog.model.Ubicacion;
+
+public interface UbicacionRepository extends JpaRepository<Ubicacion,Long> {
     
 }

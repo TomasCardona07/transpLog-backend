@@ -7,14 +7,15 @@ import lombok.*;
 @Table(name = "clientes")
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
+@Builder
 public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_cliente")
+    @Column(name = "id_cli")
     private Integer id;
 
-    @Column(name = "nom_cliente", nullable = false, length = 50)
+    @Column(name = "nom_cli", nullable = false, length = 50)
     private String nombre;
 
     @Column(length = 15)
