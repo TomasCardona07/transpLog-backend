@@ -23,4 +23,7 @@ public class ClienteEntity {
 
     @Column(length = 100)
     private String direccion;
+
+    @Column(nullable = false)
+    private Boolean activo;
 }
