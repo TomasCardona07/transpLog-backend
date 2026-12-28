@@ -7,12 +7,14 @@ public class Cliente {
     private String nombre;
     private String telefono;
     private String direccion;
+    private Boolean estado;
 
-    public Cliente(Integer id, String nombre, String telefono, String direccion){
+    public Cliente(Integer id, String nombre, String telefono, String direccion, Boolean estado){
         this.id = id;
         this.nombre = nombre;
         this.telefono = telefono;
         this.direccion = direccion;
+        this.estado = estado;
         validar();
     }
 
@@ -47,6 +49,10 @@ public class Cliente {
         return this.direccion;
     }
 
+    public Boolean getEstado(){
+        return this.estado;
+    }
+
     //setters
     public void setId(Integer nuevoId){
         this.id = nuevoId;
@@ -62,5 +68,9 @@ public class Cliente {
 
     public void setDireccion(String nuevo){
         this.direccion = nuevo;
+    }
+
+    public void setEstado(Boolean nuevo){
+        this.estado = nuevo;
     }
 }
