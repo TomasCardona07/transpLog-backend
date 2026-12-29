@@ -14,9 +14,9 @@ public class VehiculoService implements VehiculoUseCase {
 
     private Vehiculo buscarVehiculoPorId(Integer id){
         if (id == null) {
-            throw new IllegalArgumentException("El ID del cliente es obligatorio");
+            throw new IllegalArgumentException("El ID del vehiculo es obligatorio");
         }
-        return vehiculoRepositoryPort.findById(id)
+        return vehiculoRepositoryPort.findByIdAndActivoTrue(id)
                     .orElseThrow(() -> new RuntimeException("Vehiculo no encontrado"));
     }
 
@@ -44,15 +44,28 @@ public class VehiculoService implements VehiculoUseCase {
 
     @Override
     public List<Vehiculo> listarVehiculosDisponbles() {
-        return vehiculoRepositoryPort.findByActivo(EstadoVehiculo.DISPONIBLE);
+        return vehiculoRepositoryPort.findByEstadoAndActivoTrue(EstadoVehiculo.DISPONIBLE);
     }
 
     @Override
     public Vehiculo desactivarVehiculo(Integer id) {
         Vehiculo vehiculoEncontrado = buscarVehiculoPorId(id);
-
         vehiculoEncontrado.setActivo(false);
-        return  vehiculoRepositoryPort.save(vehiculoEncontrado);
+        return vehiculoRepositoryPort.save(vehiculoEncontrado);
     }
-    
+
+    @Override
+    public Vehiculo enviarAMantenimiento(Integer id) {
+        Vehiculo vehiculo = buscarVehiculoPorId(id);
+        vehiculo.setEstado(EstadoVehiculo.MANTENIMIENTO);
+        return vehiculoRepositoryPort.save(vehiculo);
+    }
+
+    @Override
+    public Vehiculo marcarComoDisponible(Integer id) {
+        Vehiculo vehiculo = buscarVehiculoPorId(id);
+        vehiculo.setEstado(EstadoVehiculo.DISPONIBLE);
+        return vehiculoRepositoryPort.save(vehiculo);
+    }
+ 
 }

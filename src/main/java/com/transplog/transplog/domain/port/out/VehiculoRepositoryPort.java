@@ -9,7 +9,7 @@ public interface VehiculoRepositoryPort {
     
     Vehiculo save(Vehiculo vehiculo);
 
-    Optional<Vehiculo> findById(Integer id);
+    Optional<Vehiculo> findByIdAndActivoTrue(Integer id);
 
-    List<Vehiculo> findByActivo(EstadoVehiculo estado);
+    List<Vehiculo> findByEstadoAndActivoTrue(EstadoVehiculo estado);
 }

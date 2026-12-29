@@ -38,6 +38,13 @@ public class ClienteController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @GetMapping
+    public ResponseEntity<List<ClienteResponse>> listarClientes() {
+        List<Cliente> clientes = clienteUseCase.listarClientes();
+        List<ClienteResponse> response = mapper.toResponseList(clientes);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<ClienteResponse> actualizar(@Valid @PathVariable Integer id, @RequestBody ClienteRequest request) {
         Cliente cliente = mapper.toDomainForUpdate(id,request);
@@ -46,12 +53,6 @@ public class ClienteController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @GetMapping()
-    public ResponseEntity<List<ClienteResponse>> listarClientes() {
-        List<Cliente> clientes = clienteUseCase.listarClientes();
-        List<ClienteResponse> response = mapper.toResponseList(clientes);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
-    }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> desactivarCliente(@PathVariable Integer id){

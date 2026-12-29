@@ -8,7 +8,7 @@ public interface ClienteRepositoryPort {
     
     Cliente save(Cliente cliente);
 
-    Optional<Cliente> findById(Integer id);
+    Optional<Cliente> findByIdAndActivoTrue(Integer id);
 
     List<Cliente> findByActivoTrue();
 

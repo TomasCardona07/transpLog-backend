@@ -26,14 +26,13 @@ public class VehiculoJpaAdapter implements VehiculoRepositoryPort {
     }
 
     @Override
-    public Optional<Vehiculo> findById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findById'");
+    public Optional<Vehiculo> findByIdAndActivoTrue(Integer id) {
+        return repository.findByIdAndActivoTrue(id)
+                .map(mapper::toDomain);
     }
 
     @Override
-    public List<Vehiculo> findByActivo(EstadoVehiculo estado) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findByEstado'");
+    public List<Vehiculo> findByEstadoAndActivoTrue(EstadoVehiculo estado) {
+        return mapper.toDomainList(repository.findByEstadoAndActivoTrue(estado));
     }
 }
