@@ -15,7 +15,8 @@ public class ClienteService implements ClienteUseCase {
 
     @Override
     public Cliente registrarCliente(Cliente cliente) {
-        cliente.setEstado(true);
+        cliente.validar();
+        cliente.setActivo(true);
         return clienteRepositoryPort.save(cliente);
     }
 
@@ -41,7 +42,7 @@ public class ClienteService implements ClienteUseCase {
         Cliente clienteEncontrado = clienteRepositoryPort.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
 
-        clienteEncontrado.setEstado(false);
+        clienteEncontrado.setActivo(false);
         return clienteRepositoryPort.save(clienteEncontrado);
     }
     

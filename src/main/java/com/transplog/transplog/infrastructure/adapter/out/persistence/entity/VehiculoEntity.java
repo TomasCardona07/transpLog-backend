@@ -5,6 +5,8 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import com.transplog.transplog.domain.enums.EstadoVehiculo;
+
 @Entity
 @Table(name = "vehiculos")
 @Getter @Setter
@@ -24,8 +26,9 @@ public class VehiculoEntity {
     @Column(precision = 10, scale = 2)
     private BigDecimal capacidad;
 
-    @Column(length = 20)
-    private String estado;
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20, nullable = false)
+    private EstadoVehiculo estado;
 
     @Column(name = "vencimiento_soat")
     private LocalDate vencimientoSoat;

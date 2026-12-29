@@ -1,76 +1,35 @@
 package com.transplog.transplog.domain.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter @Setter
+@Builder
+@NoArgsConstructor @AllArgsConstructor
 public class Cliente {
 
     private Integer id;
     private String nombre;
     private String telefono;
     private String direccion;
-    private Boolean estado;
+    private Boolean activo;
 
-    public Cliente(Integer id, String nombre, String telefono, String direccion, Boolean estado){
-        this.id = id;
-        this.nombre = nombre;
-        this.telefono = telefono;
-        this.direccion = direccion;
-        this.estado = estado;
-        validar();
-    }
 
-    private void validar(){
+    public void validar(){
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre es obligatorio");
         }
 
         if (telefono == null || telefono.isBlank()) {
-           throw new IllegalArgumentException("El telefono es obligatorio");
+           throw new IllegalArgumentException("El teléfono es obligatorio");
         }
 
         if (direccion == null || direccion.isBlank()) {
-           throw new IllegalArgumentException("la direccion es obligatoria");
+           throw new IllegalArgumentException("La dirección es obligatoria");
         }
     }
 
-    //getters
-    public Integer getId(){
-        return this.id;
-    }
-
-    public String getNombre(){
-        return this.nombre;
-    }
-
-    public String getTelefono(){
-        return this.telefono;
-    }
-
-    public String getDireccion(){
-        return this.direccion;
-    }
-
-    public Boolean getEstado(){
-        return this.estado;
-    }
-
-    //setters
-    public void setId(Integer nuevoId){
-        this.id = nuevoId;
-    }
-
-    public void setNombre(String nuevo){
-        this.nombre = nuevo;
-    }
-
-    public void setTelefono(String nuevo){
-        this.telefono = nuevo;
-    }
-
-    public void setDireccion(String nuevo){
-        this.direccion = nuevo;
-    }
-
-    public void setEstado(Boolean nuevo){
-        this.estado = nuevo;
-    }
 }
