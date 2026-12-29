@@ -27,8 +27,8 @@ public class ClienteJpaAdapter implements ClienteRepositoryPort {
 
 
     @Override
-    public Optional<Cliente> findById(Integer id) {
-        return jpaRepository.findById(id)
+    public Optional<Cliente> findByIdAndActivoTrue(Integer id) {
+        return jpaRepository.findByIdAndActivoTrue(id)
                 .map(mapper::toDomain);
     }
 

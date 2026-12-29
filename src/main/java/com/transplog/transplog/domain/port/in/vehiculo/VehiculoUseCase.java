@@ -12,4 +12,10 @@ public interface VehiculoUseCase {
     List<Vehiculo> listarVehiculosDisponbles();
 
     Vehiculo desactivarVehiculo(Integer id);
+
+    Vehiculo enviarAMantenimiento(Integer id);
+
+    Vehiculo marcarComoDisponible(Integer id);
+
+    void enviarAMantenimiento();
 }

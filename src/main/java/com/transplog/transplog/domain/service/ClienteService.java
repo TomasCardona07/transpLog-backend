@@ -15,7 +15,7 @@ public class ClienteService implements ClienteUseCase {
         if (id == null) {
             throw new IllegalArgumentException("El ID del cliente es obligatorio");
         }
-        return clienteRepositoryPort.findById(id)
+        return clienteRepositoryPort.findByIdAndActivoTrue(id)
             .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
     }
 
