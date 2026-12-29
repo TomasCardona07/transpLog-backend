@@ -13,10 +13,12 @@ public interface VehiculoRestMapper {
     //se ignoran los estados porque no se reciben en el DTO
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "activo", ignore = true)
     Vehiculo toDomainForCreate(VehiculoRequest vehiculoRequest);
 
     @Mapping(target = "id", source = "id")
     @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "activo", ignore = true)
     Vehiculo toDomainForUpdate(Integer id,VehiculoRequest vehiculoRequest);//permite recibir id para actualizar
 
     VehiculoResponse toResponse(Vehiculo vehiculo);

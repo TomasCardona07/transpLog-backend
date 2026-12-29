@@ -11,5 +11,5 @@ public interface VehiculoRepositoryPort {
 
     Optional<Vehiculo> findById(Integer id);
 
-    List<Vehiculo> findByEstado(EstadoVehiculo estado);
+    List<Vehiculo> findByActivo(EstadoVehiculo estado);
 }

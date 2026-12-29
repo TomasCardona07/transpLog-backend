@@ -10,6 +10,6 @@ public interface ClienteRepositoryPort {
 
     Optional<Cliente> findById(Integer id);
 
-    List<Cliente> findByEstadoTrue();
+    List<Cliente> findByActivoTrue();
 
 }

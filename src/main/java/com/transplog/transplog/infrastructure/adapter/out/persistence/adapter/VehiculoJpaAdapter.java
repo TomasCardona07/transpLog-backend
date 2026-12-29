@@ -2,17 +2,13 @@ package com.transplog.transplog.infrastructure.adapter.out.persistence.adapter;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.springframework.stereotype.Component;
-
 import com.transplog.transplog.domain.enums.EstadoVehiculo;
 import com.transplog.transplog.domain.model.Vehiculo;
 import com.transplog.transplog.domain.port.out.VehiculoRepositoryPort;
 import com.transplog.transplog.infrastructure.adapter.out.persistence.entity.VehiculoEntity;
 import com.transplog.transplog.infrastructure.adapter.out.persistence.mapper.VehiculoPersistenceMapperImpl;
-import com.transplog.transplog.infrastructure.adapter.out.persistence.repository.SpringDataClienteRepository;
 import com.transplog.transplog.infrastructure.adapter.out.persistence.repository.SpringDataVehiculoRepository;
-
 import lombok.RequiredArgsConstructor;
 
 @Component
@@ -36,7 +32,7 @@ public class VehiculoJpaAdapter implements VehiculoRepositoryPort {
     }
 
     @Override
-    public List<Vehiculo> findByEstado(EstadoVehiculo estado) {
+    public List<Vehiculo> findByActivo(EstadoVehiculo estado) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'findByEstado'");
     }

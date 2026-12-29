@@ -30,6 +30,9 @@ public class VehiculoEntity {
     @Column(length = 20, nullable = false)
     private EstadoVehiculo estado;
 
+    @Column(nullable = false)
+    private Boolean activo;
+
     @Column(name = "vencimiento_soat")
     private LocalDate vencimientoSoat;
 
