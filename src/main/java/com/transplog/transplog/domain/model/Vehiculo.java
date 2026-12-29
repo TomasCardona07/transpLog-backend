@@ -19,6 +19,7 @@ public class Vehiculo {
     private String tipo;
     private BigDecimal capacidad;
     private EstadoVehiculo estado;
+    private Boolean activo;
     private LocalDate vencimientoSoat;
     private LocalDate vencimientoTecno;
 

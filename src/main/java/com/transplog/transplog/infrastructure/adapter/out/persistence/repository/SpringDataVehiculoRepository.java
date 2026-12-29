@@ -7,5 +7,5 @@ import com.transplog.transplog.domain.model.Vehiculo;
 import com.transplog.transplog.infrastructure.adapter.out.persistence.entity.VehiculoEntity;
 
 public interface SpringDataVehiculoRepository extends JpaRepository<VehiculoEntity,Integer> {
-    List<Vehiculo> findByEstado(EstadoVehiculo estado);
+    List<Vehiculo> findByActivo(EstadoVehiculo estado);
 }

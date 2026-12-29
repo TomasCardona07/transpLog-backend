@@ -34,8 +34,8 @@ public class ClienteJpaAdapter implements ClienteRepositoryPort {
 
 
     @Override
-    public List<Cliente> findByEstadoTrue() {
-        return mapper.toDomainList(jpaRepository.findByEstadoTrue());
+    public List<Cliente> findByActivoTrue() {
+        return mapper.toDomainList(jpaRepository.findByActivoTrue());
     }
 
 }

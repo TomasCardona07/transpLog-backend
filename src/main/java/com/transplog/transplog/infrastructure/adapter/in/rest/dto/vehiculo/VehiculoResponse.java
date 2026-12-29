@@ -9,6 +9,7 @@ public record VehiculoResponse(
     String tipo,
     BigDecimal capacidad,
     String estado,
+    Boolean activo,
     LocalDate vencimientoSoat,
     LocalDate vencimientoTecno
 ) {}

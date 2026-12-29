@@ -1,5 +1,6 @@
 package com.transplog.transplog.domain.port.in.vehiculo;
 
+import java.util.List;
 import com.transplog.transplog.domain.model.Vehiculo;
 
 public interface VehiculoUseCase {
@@ -8,7 +9,7 @@ public interface VehiculoUseCase {
 
     Vehiculo actualizarVehiculo(Vehiculo vehiculo);
 
-    Vehiculo listarVehiculosDisponbles();
+    List<Vehiculo> listarVehiculosDisponbles();
 
     Vehiculo desactivarVehiculo(Integer id);
 }
