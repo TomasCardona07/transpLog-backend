@@ -16,6 +16,4 @@ public interface VehiculoUseCase {
     Vehiculo enviarAMantenimiento(Integer id);
 
     Vehiculo marcarComoDisponible(Integer id);
-
-    void enviarAMantenimiento();
 }

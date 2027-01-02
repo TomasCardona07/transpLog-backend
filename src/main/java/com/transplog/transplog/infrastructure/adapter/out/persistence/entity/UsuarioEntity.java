@@ -27,5 +27,5 @@ public class UsuarioEntity {
     private RolEntity rol;
 
     @Column(nullable = false)
-    private Boolean activo = true;
+    private Boolean activo;
 }
